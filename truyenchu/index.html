@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Đọc Truyện Audio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Đọc Truyện</h1>
+      <span id="progressText" class="badge">0 / 0 câu</span>
+    </div>
+    <div class="top-actions">
+      <button id="toggleInputBtn" class="btn-ghost" type="button">Dán truyện</button>
+      <button id="toggleSettingsBtn" class="btn-ghost" type="button">Âm thanh</button>
+    </div>
+  </header>
+
+  <!-- Khu vực dán văn bản (tự ẩn khi đang đọc để gọn màn hình) -->
+  <section id="inputPanel" class="panel">
+    <textarea id="storyInput" rows="7" placeholder="Dán nội dung chương truyện vào đây..."></textarea>
+    <div class="panel-row">
+      <button id="loadStoryBtn" class="btn-primary" type="button">Nạp &amp; Đọc từ đầu</button>
+      <button id="clearStoryBtn" class="btn-danger" type="button">Xóa chữ</button>
+    </div>
+  </section>
+
+  <!-- Bảng chỉnh giọng đọc & nhạc nền -->
+  <section id="settingsPanel" class="panel hidden">
+    <div class="control-group">
+      <label for="voiceSelect">Giọng đọc trên máy</label>
+      <select id="voiceSelect"></select>
+    </div>
+
+    <div class="control-group">
+      <label for="rateRange">Tốc độ đọc: <strong id="rateValue">1.0x</strong></label>
+      <input id="rateRange" type="range" min="0.7" max="1.6" step="0.05" value="1.0" />
+    </div>
+
+    <div class="control-group">
+      <label for="bgmFileInput">Nhạc nền từ máy (MP3/M4A)</label>
+      <div class="panel-row">
+        <input id="bgmFileInput" type="file" accept="audio/*" />
+        <button id="bgmToggleBtn" class="btn-ghost" type="button">Tắt nhạc</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="bgmVolume">Âm lượng nhạc nền: <strong id="bgmVolValue">20%</strong></label>
+      <input id="bgmVolume" type="range" min="0" max="1" step="0.05" value="0.2" />
+    </div>
+
+    <details class="advanced-box">
+      <summary>Nâng cao: Gắn API giọng AI (tùy chọn)</summary>
+      <p class="hint">Nhập URL Worker/Server nhận tham số <code>?text=...&amp;rate=...</code> và trả về file MP3. Để trống sẽ dùng giọng có sẵn của điện thoại.</p>
+      <input id="apiUrlInput" type="url" placeholder="https://your-worker.workers.dev/tts" />
+    </details>
+  </section>
+
+  <!-- Khung hiển thị nội dung truyện -->
+  <main id="readerContainer" class="reader" aria-live="polite">
+    <p class="empty-state">Bấm <strong>Dán truyện</strong> ở góc trên để thêm nội dung, hoặc tiếp tục đoạn đang nghe dở.</p>
+  </main>
+
+  <!-- Thanh điều khiển cố định dưới đáy -->
+  <footer class="player-bar">
+    <button id="prevBtn" class="btn-ctrl" type="button" aria-label="Câu trước">⏮</button>
+    <button id="playPauseBtn" class="btn-play" type="button">▶ Nghe tiếp</button>
+    <button id="nextBtn" class="btn-ctrl" type="button" aria-label="Câu sau">⏭</button>
+  </footer>
+
+  <!-- 2 thẻ audio gốc giúp giải mã phần cứng mát máy & giữ chạy nền khi tắt màn hình -->
+  <audio id="ttsAudio" playsinline preload="auto"></audio>
+  <audio id="bgmAudio" loop playsinline preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
